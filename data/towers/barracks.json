@@ -1,0 +1,56 @@
+{
+  "id": "barracks",
+  "game_id": "tower_barrack",
+  "atlas": "go_towers",
+  "preview_frame": "tower_preview_barracks",
+  "hits_flying": true,
+  "base_group": "barracks_towers_layer1",
+  "levels": [
+    {
+      "level": 1,
+      "name_key": "TOWER_BARRACK_1_NAME",
+      "cost": 80,
+      "damage": 5,
+      "damage_type": "physical",
+      "range": 240,
+      "attack_interval": 1.0,
+      "body_group": "barracks_towers_layer1",
+      "soldier_group": "soldiers_123",
+      "soldier_count": 3,
+      "soldier_hp": 120,
+      "soldier_damage": 5,
+      "respawn_time": 5
+    },
+    {
+      "level": 2,
+      "name_key": "TOWER_BARRACK_2_NAME",
+      "cost": 120,
+      "damage": 8,
+      "damage_type": "physical",
+      "range": 260,
+      "attack_interval": 1.0,
+      "body_group": "barracks_towers_layer2",
+      "soldier_group": "soldiers_123",
+      "soldier_count": 3,
+      "soldier_hp": 180,
+      "soldier_damage": 8,
+      "respawn_time": 5
+    },
+    {
+      "level": 3,
+      "name_key": "TOWER_BARRACK_3_NAME",
+      "cost": 180,
+      "damage": 12,
+      "damage_type": "physical",
+      "range": 280,
+      "attack_interval": 1.0,
+      "body_group": "barracks_towers_layer2",
+      "soldier_group": "soldiers_123",
+      "soldier_count": 3,
+      "soldier_hp": 260,
+      "soldier_damage": 12,
+      "respawn_time": 5
+    }
+  ],
+  "sell_ratio": 0.7
+}

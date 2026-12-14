@@ -1,0 +1,202 @@
+{
+  "atlas": "gui_tutorial",
+  "source_lua": "_assets\\kr3-desktop\\images\\fullhd\\gui_tutorial.lua",
+  "pages": [
+    {
+      "name": "gui_tutorial-1.png",
+      "width": 1024,
+      "height": 1024,
+      "res_path": "res://assets/atlas/gui_tutorial-1.png"
+    },
+    {
+      "name": "gui_tutorial-2.png",
+      "width": 1024,
+      "height": 1024,
+      "res_path": "res://assets/atlas/gui_tutorial-2.png"
+    }
+  ],
+  "frames": [
+    {
+      "name": "balloon_buildhere_bg",
+      "page": "gui_tutorial-1.png",
+      "x": 692,
+      "y": 684,
+      "w": 243,
+      "h": 86,
+      "source_w": 256,
+      "source_h": 96,
+      "offset_x": 6,
+      "offset_y": 3,
+      "trimmed": true
+    },
+    {
+      "name": "balloon_clickhere_bg",
+      "page": "gui_tutorial-1.png",
+      "x": 692,
+      "y": 523,
+      "w": 268,
+      "h": 63,
+      "source_w": 276,
+      "source_h": 72,
+      "offset_x": 2,
+      "offset_y": 4,
+      "trimmed": true
+    },
+    {
+      "name": "balloon_newpower_bg",
+      "page": "gui_tutorial-1.png",
+      "x": 692,
+      "y": 592,
+      "w": 245,
+      "h": 86,
+      "source_w": 256,
+      "source_h": 96,
+      "offset_x": 6,
+      "offset_y": 3,
+      "trimmed": true
+    },
+    {
+      "name": "balloon_nextwave_bg",
+      "page": "gui_tutorial-2.png",
+      "x": 671,
+      "y": 6,
+      "w": 345,
+      "h": 117,
+      "source_w": 350,
+      "source_h": 119,
+      "offset_x": 3,
+      "offset_y": 1,
+      "trimmed": true
+    },
+    {
+      "name": "balloon_startbattle_bg",
+      "page": "gui_tutorial-2.png",
+      "x": 671,
+      "y": 129,
+      "w": 231,
+      "h": 85,
+      "source_w": 237,
+      "source_h": 93,
+      "offset_x": 1,
+      "offset_y": 1,
+      "trimmed": true
+    },
+    {
+      "name": "balloon_taphere_bg",
+      "page": "gui_tutorial-1.png",
+      "x": 692,
+      "y": 432,
+      "w": 268,
+      "h": 85,
+      "source_w": 270,
+      "source_h": 90,
+      "offset_x": 1,
+      "offset_y": 1,
+      "trimmed": true
+    },
+    {
+      "name": "tutorial_but_gotcha_bg_0001",
+      "page": "gui_tutorial-1.png",
+      "x": 692,
+      "y": 776,
+      "w": 237,
+      "h": 84,
+      "source_w": 240,
+      "source_h": 84,
+      "offset_x": 1,
+      "offset_y": 0,
+      "trimmed": true
+    },
+    {
+      "name": "tutorial_but_gotcha_bg_0002",
+      "page": "gui_tutorial-1.png",
+      "x": 692,
+      "y": 866,
+      "w": 237,
+      "h": 84,
+      "source_w": 240,
+      "source_h": 84,
+      "offset_x": 1,
+      "offset_y": 0,
+      "trimmed": true
+    },
+    {
+      "name": "tutorial_but_gotcha_bg_long_0001",
+      "page": "gui_tutorial-1.png",
+      "x": 6,
+      "y": 936,
+      "w": 323,
+      "h": 84,
+      "source_w": 340,
+      "source_h": 84,
+      "offset_x": 2,
+      "offset_y": 0,
+      "trimmed": true
+    },
+    {
+      "name": "tutorial_but_gotcha_bg_long_0002",
+      "page": "gui_tutorial-1.png",
+      "x": 335,
+      "y": 936,
+      "w": 323,
+      "h": 84,
+      "source_w": 340,
+      "source_h": 84,
+      "offset_x": 2,
+      "offset_y": 0,
+      "trimmed": true
+    },
+    {
+      "name": "tutorial_slide1_notxt",
+      "page": "gui_tutorial-1.png",
+      "x": 6,
+      "y": 432,
+      "w": 680,
+      "h": 498,
+      "source_w": 680,
+      "source_h": 500,
+      "offset_x": 0,
+      "offset_y": 2,
+      "trimmed": true
+    },
+    {
+      "name": "tutorial_slide2_notxt",
+      "page": "gui_tutorial-2.png",
+      "x": 6,
+      "y": 6,
+      "w": 659,
+      "h": 440,
+      "source_w": 660,
+      "source_h": 440,
+      "offset_x": 1,
+      "offset_y": 0,
+      "trimmed": true
+    },
+    {
+      "name": "tutorial_slide3_notxt",
+      "page": "gui_tutorial-1.png",
+      "x": 6,
+      "y": 6,
+      "w": 836,
+      "h": 420,
+      "source_w": 836,
+      "source_h": 420,
+      "offset_x": 0,
+      "offset_y": 0,
+      "trimmed": false
+    },
+    {
+      "name": "tutorial_tit_instructions_bg",
+      "page": "gui_tutorial-2.png",
+      "x": 6,
+      "y": 452,
+      "w": 360,
+      "h": 110,
+      "source_w": 360,
+      "source_h": 110,
+      "offset_x": 0,
+      "offset_y": 0,
+      "trimmed": false
+    }
+  ]
+}

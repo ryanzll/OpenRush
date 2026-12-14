@@ -1,0 +1,35 @@
+{
+  "id": "twilight_harasser",
+  "name_key": "ENEMY_TWILIGHT_ELF_HARASSER_NAME",
+  "atlas": "go_enemies_common",
+  "seq_group": "harraser",
+  "frame_count": 87,
+  "kind": "ranged",
+  "animations": {
+    "_note": "占位区间，需按 gif 核对",
+    "walk": [
+      0,
+      86
+    ],
+    "attack": [
+      0,
+      8
+    ],
+    "death": [
+      75,
+      86
+    ]
+  },
+  "stats": {
+    "hp": 100,
+    "armor": 0,
+    "speed": 55,
+    "bounty": 8,
+    "damage": 8,
+    "attack_interval": 1.0,
+    "attack_range": 30,
+    "flying": false,
+    "blockable": true
+  },
+  "_placeholder": "hp/armor/speed/bounty 为占位值"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "archer",
+  "game_id": "tower_archer",
+  "atlas": "go_towers",
+  "preview_frame": "tower_preview_archer",
+  "hits_flying": true,
+  "base_group": "archer_towers",
+  "levels": [
+    {
+      "level": 1,
+      "name_key": "TOWER_ARCHER_1_NAME",
+      "cost": 70,
+      "damage": 10,
+      "damage_type": "physical",
+      "range": 260,
+      "attack_interval": 1.0,
+      "body_group": "archer_towers",
+      "shooter_group": "archer_shooter",
+      "shooter_offset": [
+        0,
+        -78
+      ],
+      "_shooter_offset_note": "射手相对塔底的像素位置，占位值：进游戏对照原版调整"
+    },
+    {
+      "level": 2,
+      "name_key": "TOWER_ARCHER_2_NAME",
+      "cost": 110,
+      "damage": 18,
+      "damage_type": "physical",
+      "range": 280,
+      "attack_interval": 0.9,
+      "body_group": "archer_towers",
+      "shooter_group": "archer_silver_shooter",
+      "shooter_offset": [
+        0,
+        -78
+      ],
+      "_shooter_offset_note": "射手相对塔底的像素位置，占位值：进游戏对照原版调整"
+    },
+    {
+      "level": 3,
+      "name_key": "TOWER_ARCHER_3_NAME",
+      "cost": 180,
+      "damage": 28,
+      "damage_type": "physical",
+      "range": 300,
+      "attack_interval": 0.8,
+      "body_group": "archer_towers",
+      "shooter_group": "archer_silver_shooter",
+      "shooter_offset": [
+        0,
+        -78
+      ],
+      "_shooter_offset_note": "射手相对塔底的像素位置，占位值：进游戏对照原版调整"
+    }
+  ],
+  "sell_ratio": 0.7,
+  "projectile_group": "arrow"
+}

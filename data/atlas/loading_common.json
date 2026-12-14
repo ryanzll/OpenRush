@@ -1,0 +1,66 @@
+{
+  "atlas": "loading_common",
+  "source_lua": "_assets\\kr3-desktop\\images\\fullhd\\loading_common.lua",
+  "pages": [
+    {
+      "name": "loading_common-1.png",
+      "width": 2048,
+      "height": 2048,
+      "res_path": "res://assets/atlas/loading_common-1.png"
+    }
+  ],
+  "frames": [
+    {
+      "name": "loading_bar",
+      "page": "loading_common-1.png",
+      "x": 615,
+      "y": 6,
+      "w": 566,
+      "h": 30,
+      "source_w": 566,
+      "source_h": 30,
+      "offset_x": 0,
+      "offset_y": 0,
+      "trimmed": false
+    },
+    {
+      "name": "loading_barBg_0001",
+      "page": "loading_common-1.png",
+      "x": 6,
+      "y": 71,
+      "w": 577,
+      "h": 171,
+      "source_w": 1200,
+      "source_h": 202,
+      "offset_x": 319,
+      "offset_y": 6,
+      "trimmed": true
+    },
+    {
+      "name": "loading_barBg_0002",
+      "page": "loading_common-1.png",
+      "x": 6,
+      "y": 6,
+      "w": 603,
+      "h": 59,
+      "source_w": 1200,
+      "source_h": 202,
+      "offset_x": 306,
+      "offset_y": 133,
+      "trimmed": true
+    },
+    {
+      "name": "loading_vignette_small",
+      "page": "loading_common-1.png",
+      "x": 6,
+      "y": 248,
+      "w": 400,
+      "h": 225,
+      "source_w": 400,
+      "source_h": 225,
+      "offset_x": 0,
+      "offset_y": 0,
+      "trimmed": false
+    }
+  ]
+}

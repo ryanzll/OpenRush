@@ -1,0 +1,37 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+.import/
+export.cfg
+export_credentials.cfg
+*.translation
+.mono/
+data_*/
+mono_crash.*.json
+
+# Export outputs
+*.exe
+# *.pck
+
+# Original game assets (never commit - copyrighted).
+# assets/ stays the normal Godot asset root; only the folders holding
+# files copied from the original game are ignored.
+_assets/
+assets/atlas/
+assets/audio/
+assets/fonts/
+
+# Tool caches and generated previews
+tools/.venv/
+tools/.wheels/
+tools/.ljd/
+tools/.npm/
+tools/_tmp/
+tools/_previews/
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Editor-only plugin: installed per machine, not part of the game.
+addons/godot_ai/

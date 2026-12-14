@@ -1,0 +1,79 @@
+{
+  "atlas": "screen_credits",
+  "source_lua": "_assets\\kr3-desktop\\images\\fullhd\\screen_credits.lua",
+  "pages": [
+    {
+      "name": "screen_credits-1.png",
+      "width": 2048,
+      "height": 2048,
+      "res_path": "res://assets/atlas/screen_credits-1.png"
+    }
+  ],
+  "frames": [
+    {
+      "name": "credits_back_bg_0001",
+      "page": "screen_credits-1.png",
+      "x": 6,
+      "y": 1341,
+      "w": 312,
+      "h": 237,
+      "source_w": 342,
+      "source_h": 244,
+      "offset_x": 21,
+      "offset_y": 7,
+      "trimmed": true
+    },
+    {
+      "name": "credits_back_bg_0002",
+      "page": "screen_credits-1.png",
+      "x": 6,
+      "y": 1584,
+      "w": 308,
+      "h": 235,
+      "source_w": 342,
+      "source_h": 244,
+      "offset_x": 20,
+      "offset_y": 9,
+      "trimmed": true
+    },
+    {
+      "name": "credits_knife",
+      "page": "screen_credits-1.png",
+      "x": 320,
+      "y": 1584,
+      "w": 257,
+      "h": 245,
+      "source_w": 264,
+      "source_h": 252,
+      "offset_x": 7,
+      "offset_y": 0,
+      "trimmed": true
+    },
+    {
+      "name": "credits_logo",
+      "page": "screen_credits-1.png",
+      "x": 6,
+      "y": 1092,
+      "w": 600,
+      "h": 243,
+      "source_w": 648,
+      "source_h": 268,
+      "offset_x": 12,
+      "offset_y": 11,
+      "trimmed": true
+    },
+    {
+      "name": "credits_new_bg",
+      "page": "screen_credits-1.png",
+      "x": 6,
+      "y": 6,
+      "w": 1920,
+      "h": 1080,
+      "source_w": 1920,
+      "source_h": 1080,
+      "offset_x": 0,
+      "offset_y": 0,
+      "trimmed": false
+    }
+  ]
+}

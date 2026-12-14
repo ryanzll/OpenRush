@@ -1,0 +1,27 @@
+{
+  "atlas": "loading_elven_woods",
+  "source_lua": "_assets\\kr3-desktop\\images\\fullhd\\loading_elven_woods.lua",
+  "pages": [
+    {
+      "name": "loading_elven_woods-1.png",
+      "width": 1920,
+      "height": 1080,
+      "res_path": "res://assets/atlas/loading_elven_woods-1.png"
+    }
+  ],
+  "frames": [
+    {
+      "name": "loading_elven_woods",
+      "page": "loading_elven_woods-1.png",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 1080,
+      "source_w": 1920,
+      "source_h": 1080,
+      "offset_x": 0,
+      "offset_y": 0,
+      "trimmed": false
+    }
+  ]
+}

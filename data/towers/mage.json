@@ -1,0 +1,60 @@
+{
+  "id": "mage",
+  "game_id": "tower_mage",
+  "atlas": "go_towers",
+  "preview_frame": "tower_preview_mage",
+  "hits_flying": true,
+  "base_group": "mage_towers_layer1",
+  "levels": [
+    {
+      "level": 1,
+      "name_key": "TOWER_MAGE_1_NAME",
+      "cost": 100,
+      "damage": 20,
+      "damage_type": "magic",
+      "range": 220,
+      "attack_interval": 1.2,
+      "body_group": "mage_towers_layer1",
+      "shooter_group": "mage_tower_shooter",
+      "shooter_offset": [
+        0,
+        -86
+      ],
+      "_shooter_offset_note": "射手相对塔底的像素位置，占位值：进游戏对照原版调整"
+    },
+    {
+      "level": 2,
+      "name_key": "TOWER_MAGE_2_NAME",
+      "cost": 160,
+      "damage": 32,
+      "damage_type": "magic",
+      "range": 240,
+      "attack_interval": 1.1,
+      "body_group": "mage_towers_layer2",
+      "shooter_group": "mage_tower_shooter",
+      "shooter_offset": [
+        0,
+        -86
+      ],
+      "_shooter_offset_note": "射手相对塔底的像素位置，占位值：进游戏对照原版调整"
+    },
+    {
+      "level": 3,
+      "name_key": "TOWER_MAGE_3_NAME",
+      "cost": 240,
+      "damage": 48,
+      "damage_type": "magic",
+      "range": 260,
+      "attack_interval": 1.0,
+      "body_group": "mage_towers_layer2",
+      "shooter_group": "mage_highElven_shooter",
+      "shooter_offset": [
+        0,
+        -86
+      ],
+      "_shooter_offset_note": "射手相对塔底的像素位置，占位值：进游戏对照原版调整"
+    }
+  ],
+  "sell_ratio": 0.7,
+  "projectile_group": "mage_proy"
+}

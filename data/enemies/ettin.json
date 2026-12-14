@@ -1,0 +1,35 @@
+{
+  "id": "ettin",
+  "name_key": "ENEMY_ETTIN_NAME",
+  "atlas": "go_enemies_common",
+  "seq_group": "ettin",
+  "frame_count": 89,
+  "kind": "melee",
+  "animations": {
+    "_note": "占位区间，需按 gif 核对",
+    "walk": [
+      0,
+      88
+    ],
+    "attack": [
+      0,
+      8
+    ],
+    "death": [
+      77,
+      88
+    ]
+  },
+  "stats": {
+    "hp": 100,
+    "armor": 0,
+    "speed": 55,
+    "bounty": 8,
+    "damage": 8,
+    "attack_interval": 1.0,
+    "attack_range": 30,
+    "flying": false,
+    "blockable": true
+  },
+  "_placeholder": "hp/armor/speed/bounty 为占位值"
+}

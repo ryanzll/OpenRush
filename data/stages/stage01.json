@@ -1,0 +1,33 @@
+{
+  "id": "stage01",
+  "game_level_index": 1,
+  "chapter": "elven_woods",
+  "title_key": "LEVEL_1_TITLE",
+  "background": "res://assets/atlas/go_stage01_bg-1.png",
+  "background_frame": ["go_stage01_bg", "Stage01_0001"],
+  "initial_gold": 180,
+  "initial_lives": 20,
+  "notes": [
+    "标题来自游戏字符串表：LEVEL_1_TITLE = 灰鸦港口 / Gray Ravens",
+    "initial_gold / initial_lives 是占位值，需要进入游戏第一关实测后修正",
+    "paths / build_spots 必须用 tools/layout_marker.py 在背景图上标，当前是示意"
+  ],
+  "paths": {
+    "main": {
+      "points": [[60, 980], [220, 850], [420, 860], [620, 720], [820, 760],
+                 [1040, 620], [1260, 680], [1470, 540], [1700, 600], [1900, 420]],
+      "spawn": true,
+      "exit": true,
+      "_placeholder": true
+    }
+  },
+  "build_spots": [
+    {"id": "bs1", "pos": [380, 620], "towers": ["archer", "barracks", "mage", "rock_thrower"], "_placeholder": true},
+    {"id": "bs2", "pos": [700, 560], "towers": ["archer", "barracks", "mage", "rock_thrower"], "_placeholder": true},
+    {"id": "bs3", "pos": [1050, 500], "towers": ["archer", "barracks", "mage", "rock_thrower"], "_placeholder": true},
+    {"id": "bs4", "pos": [1400, 460], "towers": ["archer", "barracks", "mage", "rock_thrower"], "_placeholder": true}
+  ],
+  "build_terrain_style": "build_terrain_0001",
+  "wave_file": "res://data/waves/stage01.json",
+  "camera": {"viewport": [1920, 1080], "world_offset": [-30, 0], "background_size": [1980, 1080]}
+}

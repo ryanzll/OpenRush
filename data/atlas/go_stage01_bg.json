@@ -1,0 +1,27 @@
+{
+  "atlas": "go_stage01_bg",
+  "source_lua": "_assets\\kr3-desktop\\images\\fullhd\\go_stage01_bg.lua",
+  "pages": [
+    {
+      "name": "go_stage01_bg-1.png",
+      "width": 1980,
+      "height": 1080,
+      "res_path": "res://assets/atlas/go_stage01_bg-1.png"
+    }
+  ],
+  "frames": [
+    {
+      "name": "Stage01_0001",
+      "page": "go_stage01_bg-1.png",
+      "x": 0,
+      "y": 0,
+      "w": 1980,
+      "h": 1080,
+      "source_w": 1980,
+      "source_h": 1080,
+      "offset_x": 0,
+      "offset_y": 0,
+      "trimmed": false
+    }
+  ]
+}

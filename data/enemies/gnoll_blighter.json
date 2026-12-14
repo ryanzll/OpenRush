@@ -1,0 +1,35 @@
+{
+  "id": "gnoll_blighter",
+  "name_key": "ENEMY_GNOLL_BLIGHTER_NAME",
+  "atlas": "go_enemies_elven_woods",
+  "seq_group": "gnoll_blighter",
+  "frame_count": 121,
+  "kind": "ranged",
+  "animations": {
+    "_note": "帧区间是占位；看 tools/_previews/strips/go_enemies_elven_woods/gif/*.gif 后填真实区间",
+    "walk": [
+      0,
+      120
+    ],
+    "attack": [
+      0,
+      8
+    ],
+    "death": [
+      109,
+      120
+    ]
+  },
+  "stats": {
+    "hp": 100,
+    "armor": 0,
+    "speed": 55,
+    "bounty": 8,
+    "damage": 8,
+    "attack_interval": 1.0,
+    "attack_range": 30,
+    "flying": false,
+    "blockable": true
+  },
+  "_placeholder": "hp/armor/speed/bounty 为占位值，需要按原版调整"
+}

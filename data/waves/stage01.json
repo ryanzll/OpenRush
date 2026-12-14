@@ -1,0 +1,38 @@
+{
+  "stage": "stage01",
+  "title_key": "LEVEL_1_TITLE",
+  "confidence": "low",
+  "notes": [
+    "这是近似波次表，不是原版数据 —— 波次配置不包含在资源包里。",
+    "依据：本机存档 slot_1.lua 的 seen 字段证明第一关出现过 gnoll_gnawer / gnoll_blighter / gnoll_burner / gnoll_reaver / hyena / perython / catapult / ettin / twilight_elf_harasser。",
+    "这几只都在第一关登场，但先后顺序和数量需要进游戏实测后修正。",
+    "改法是直接改这个文件，不用改代码。"
+  ],
+  "waves": [
+    {"number": 1, "countdown": 6, "reward": 30, "groups": [
+      {"enemy": "gnoll_gnawer", "count": 6, "interval": 1.2, "start_delay": 0, "path": "main"}
+    ]},
+    {"number": 2, "countdown": 8, "reward": 30, "groups": [
+      {"enemy": "gnoll_gnawer", "count": 6, "interval": 1.0, "start_delay": 0, "path": "main"},
+      {"enemy": "hyena", "count": 2, "interval": 2.0, "start_delay": 2.0, "path": "main"}
+    ]},
+    {"number": 3, "countdown": 10, "reward": 40, "groups": [
+      {"enemy": "gnoll_gnawer", "count": 8, "interval": 1.0, "start_delay": 0, "path": "main"},
+      {"enemy": "gnoll_blighter", "count": 2, "interval": 3.0, "start_delay": 2.0, "path": "main"}
+    ]},
+    {"number": 4, "countdown": 12, "reward": 50, "groups": [
+      {"enemy": "gnoll_burner", "count": 4, "interval": 2.0, "start_delay": 0, "path": "main"},
+      {"enemy": "gnoll_gnawer", "count": 6, "interval": 1.0, "start_delay": 0, "path": "main"}
+    ]},
+    {"number": 5, "countdown": 14, "reward": 60, "groups": [
+      {"enemy": "perython", "count": 3, "interval": 3.0, "start_delay": 0, "path": "main"},
+      {"enemy": "twilight_harasser", "count": 2, "interval": 4.0, "start_delay": 2.0, "path": "main"},
+      {"enemy": "gnoll_gnawer", "count": 6, "interval": 1.0, "start_delay": 0, "path": "main"}
+    ]},
+    {"number": 6, "countdown": 16, "reward": 80, "groups": [
+      {"enemy": "gnoll_reaver", "count": 4, "interval": 3.0, "start_delay": 0, "path": "main"},
+      {"enemy": "ettin", "count": 1, "interval": 1.0, "start_delay": 2.0, "path": "main"},
+      {"enemy": "gnoll_catapult", "count": 1, "interval": 1.0, "start_delay": 6.0, "path": "main"}
+    ]}
+  ]
+}

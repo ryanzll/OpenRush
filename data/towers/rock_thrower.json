@@ -1,0 +1,64 @@
+{
+  "id": "rock_thrower",
+  "game_id": "tower_rock_thrower",
+  "note": "原版第四类塔是石环阵（Rock Thrower），不是通用\"炮塔\"。数据键为 TOWER_ROCK_THROWER_*。",
+  "atlas": "go_towers",
+  "preview_frame": "tower_preview_artillery",
+  "hits_flying": false,
+  "base_group": "artillery_base",
+  "levels": [
+    {
+      "level": 1,
+      "name_key": "TOWER_ROCK_THROWER_1_NAME",
+      "cost": 120,
+      "damage": 25,
+      "damage_type": "physical",
+      "range": 300,
+      "attack_interval": 2.0,
+      "area_radius": 60,
+      "body_group": "artillery_base",
+      "shooter_group": "artillery_thrower",
+      "shooter_offset": [
+        0,
+        -70
+      ],
+      "_shooter_offset_note": "射手相对塔底的像素位置，占位值：进游戏对照原版调整"
+    },
+    {
+      "level": 2,
+      "name_key": "TOWER_ROCK_THROWER_2_NAME",
+      "cost": 190,
+      "damage": 40,
+      "damage_type": "physical",
+      "range": 320,
+      "attack_interval": 1.9,
+      "area_radius": 70,
+      "body_group": "artillery_base",
+      "shooter_group": "artillery_thrower_lvl2",
+      "shooter_offset": [
+        0,
+        -70
+      ],
+      "_shooter_offset_note": "射手相对塔底的像素位置，占位值：进游戏对照原版调整"
+    },
+    {
+      "level": 3,
+      "name_key": "TOWER_ROCK_THROWER_3_NAME",
+      "cost": 280,
+      "damage": 60,
+      "damage_type": "physical",
+      "range": 340,
+      "attack_interval": 1.8,
+      "area_radius": 80,
+      "body_group": "artillery_base",
+      "shooter_group": "artillery_thrower_lvl3",
+      "shooter_offset": [
+        0,
+        -70
+      ],
+      "_shooter_offset_note": "射手相对塔底的像素位置，占位值：进游戏对照原版调整"
+    }
+  ],
+  "sell_ratio": 0.7,
+  "projectile_group": "artillery_thrower_stones"
+}
