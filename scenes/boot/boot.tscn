@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://8o3xe0pwc6ws"]
+
+[ext_resource type="Script" uid="uid://dufvpho1xbdbw" path="res://scenes/boot/boot.gd" id="1_lhnci"]
+
+[node name="Boot" type="Control" unique_id=47797147]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lhnci")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1587881405]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=1915027972]
+layout_mode = 2
+
+[node name="LogoControl" type="Control" parent="CenterContainer/HBoxContainer" unique_id=1415274592]
+custom_minimum_size = Vector2(303, 282)
+layout_mode = 2
+
+[node name="CompanyLogo" type="TextureRect" parent="CenterContainer/HBoxContainer/LogoControl" unique_id=1493756097]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LogoSplash" type="TextureRect" parent="CenterContainer/HBoxContainer/LogoControl" unique_id=981694034]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CompanyName" type="TextureRect" parent="CenterContainer/HBoxContainer" unique_id=1397969731]
+layout_mode = 2
+
+[node name="EndTimer" type="Timer" parent="." unique_id=1221009017]
+wait_time = 2.5
+one_shot = true
+
+[node name="SplashIntervalTimer" type="Timer" parent="." unique_id=559332221]
+wait_time = 0.067
+
+[node name="SplashStartTimer" type="Timer" parent="." unique_id=2019050068]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="EndTimer" to="." method="_on_end_timer_timeout"]
+[connection signal="timeout" from="SplashIntervalTimer" to="." method="_on_splash_interval_timer_timeout"]
+[connection signal="timeout" from="SplashStartTimer" to="." method="_on_splash_start_timer_timeout"]
