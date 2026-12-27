@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://broo77ovcswq7"]
+
+[ext_resource type="Script" uid="uid://b16bl4uteyclg" path="res://scenes/control/message_box.gd" id="1_0py0h"]
+[ext_resource type="Texture2D" uid="uid://twutgrc5yytm" path="res://assets/atlas/common/confirm_dialog_bg.png" id="1_fkuti"]
+[ext_resource type="FontFile" uid="uid://1vpye60qxl6j" path="res://assets/fonts/Sun Yun He Xuan Li Ti.ttf" id="2_253ap"]
+[ext_resource type="Texture2D" uid="uid://e0vhlfrywc5m" path="res://assets/atlas/common/confirm_dialog_button_bg_normal.png" id="2_b3cab"]
+[ext_resource type="Texture2D" uid="uid://wki4i8bow5ew" path="res://assets/atlas/common/confirm_dialog_button_bg_hover.png" id="3_253ap"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0py0h"]
+texture = ExtResource("2_b3cab")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_67u3s"]
+texture = ExtResource("3_253ap")
+
+[node name="MessageBox" type="Window" unique_id=1975403903]
+transparent_bg = true
+oversampling_override = 1.0
+initial_position = 1
+size = Vector2i(720, 260)
+wrap_controls = true
+exclusive = true
+unresizable = true
+borderless = true
+transparent = true
+script = ExtResource("1_0py0h")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1989611563]
+offset_right = 720.0
+offset_bottom = 260.0
+mouse_filter = 2
+texture = ExtResource("1_fkuti")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=597072197]
+offset_left = 48.0
+offset_top = 64.0
+offset_right = 672.0
+offset_bottom = 112.0
+
+[node name="Text" type="Label" parent="CenterContainer" unique_id=1032499814]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_253ap")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2136236444]
+offset_left = 136.0
+offset_top = 134.0
+offset_right = 584.0
+offset_bottom = 194.0
+
+[node name="FirstButton" type="Button" parent="HBoxContainer" unique_id=1424892019]
+custom_minimum_size = Vector2(140, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_253ap")
+theme_override_styles/normal = SubResource("StyleBoxTexture_0py0h")
+theme_override_styles/hover = SubResource("StyleBoxTexture_67u3s")
+
+[node name="Control" type="Control" parent="HBoxContainer" unique_id=661839237]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SecondButton" type="Button" parent="HBoxContainer" unique_id=1119282344]
+custom_minimum_size = Vector2(140, 60)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_253ap")
+theme_override_styles/normal = SubResource("StyleBoxTexture_0py0h")
+theme_override_styles/hover = SubResource("StyleBoxTexture_67u3s")
+
+[connection signal="pressed" from="HBoxContainer/FirstButton" to="." method="_on_yes_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/SecondButton" to="." method="_on_no_button_pressed"]

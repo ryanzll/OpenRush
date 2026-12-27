@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c0huu2wuktf3e"]
+
+[ext_resource type="Script" uid="uid://b52153k2qta1v" path="res://scenes/control/press_offset_texture_button.gd" id="1_58fgc"]
+
+[node name="PressOffsetTextureButton" type="TextureButton" unique_id=1526313]
+script = ExtResource("1_58fgc")
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]

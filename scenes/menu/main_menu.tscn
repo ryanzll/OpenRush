@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://daiaqar56jo8k"]
+
+[ext_resource type="Script" uid="uid://crp3gldjr2cxy" path="res://scenes/menu/main_menu.gd" id="1_d4hu8"]
+[ext_resource type="Texture2D" uid="uid://dsyuo5u1w8e1t" path="res://assets/atlas/menu/main_menu_bg.png" id="1_nl8w3"]
+[ext_resource type="Texture2D" uid="uid://doxl7fbxtt4sf" path="res://assets/atlas/menu/main_menu_banner_bg.png" id="2_3rkf3"]
+[ext_resource type="PackedScene" uid="uid://bl7knlc6mraqi" path="res://scenes/control/texture_text_button.tscn" id="3_hj162"]
+[ext_resource type="Texture2D" uid="uid://dnbql2cgu275p" path="res://assets/atlas/menu/main_menu_start_normal.png" id="4_xn6kt"]
+[ext_resource type="Texture2D" uid="uid://bgw74keh8fyea" path="res://assets/atlas/menu/main_menu_start_down.png" id="5_isoef"]
+[ext_resource type="Texture2D" uid="uid://jppcptgejaf2" path="res://assets/atlas/menu/main_menu_options_normal.png" id="6_isoef"]
+[ext_resource type="Texture2D" uid="uid://b6wc588kxrens" path="res://assets/atlas/menu/main_menu_options_down.png" id="7_qgo02"]
+[ext_resource type="Texture2D" uid="uid://durscymdwn2j" path="res://assets/atlas/menu/main_menu_credits_normal.png" id="8_bbqo6"]
+[ext_resource type="Texture2D" uid="uid://c0ij07u6jjr8p" path="res://assets/atlas/menu/main_menu_quit_normal.png" id="8_vovv2"]
+[ext_resource type="Texture2D" uid="uid://uncx60ox4n60" path="res://assets/atlas/menu/main_menu_quit_down.png" id="9_1k4da"]
+[ext_resource type="Texture2D" uid="uid://klk4ovj7utj3" path="res://assets/atlas/menu/main_menu_credits_down.png" id="9_d4hu8"]
+
+[node name="MainMenu" type="Control" unique_id=480537999]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_d4hu8")
+
+[node name="BackGround" type="TextureRect" parent="." unique_id=1811105892]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_nl8w3")
+
+[node name="BannerBackGround" type="TextureRect" parent="." unique_id=1106939822]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 520.0
+offset_right = 744.0
+offset_bottom = 1063.0
+texture = ExtResource("2_3rkf3")
+
+[node name="NewGameButton" parent="BannerBackGround" unique_id=374516366 instance=ExtResource("3_hj162")]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 98.0
+offset_right = 397.0
+offset_bottom = 215.0
+texture_normal = ExtResource("4_xn6kt")
+texture_pressed = ExtResource("5_isoef")
+text_texture_name = "menu/main_menu_t_new_game"
+
+[node name="OptionButton" parent="BannerBackGround" unique_id=68848183 instance=ExtResource("3_hj162")]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 203.0
+offset_right = 400.0
+offset_bottom = 315.0
+texture_normal = ExtResource("6_isoef")
+texture_pressed = ExtResource("7_qgo02")
+text_texture_name = "menu/main_menu_t_options"
+
+[node name="CreditsButton" parent="BannerBackGround" unique_id=1447185987 instance=ExtResource("3_hj162")]
+layout_mode = 0
+offset_left = 199.0
+offset_top = 308.0
+offset_right = 395.0
+offset_bottom = 394.0
+texture_normal = ExtResource("8_bbqo6")
+texture_pressed = ExtResource("9_d4hu8")
+text_texture_name = "menu/main_menu_t_credits"
+
+[node name="QuitButton" parent="BannerBackGround" unique_id=1053802853 instance=ExtResource("3_hj162")]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 385.0
+offset_right = 395.0
+offset_bottom = 458.0
+texture_normal = ExtResource("8_vovv2")
+texture_pressed = ExtResource("9_1k4da")
+text_texture_name = "menu/main_menu_t_quit"
+
+[connection signal="pressed" from="BannerBackGround/NewGameButton" to="." method="_on_new_game_button_pressed"]

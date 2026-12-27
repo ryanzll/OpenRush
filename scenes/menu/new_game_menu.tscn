@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://brv504c5r7xl2"]
+
+[ext_resource type="Texture2D" uid="uid://yvvru2tx6c02" path="res://assets/atlas/menu/main_menu_slots_bg.png" id="1_f3vwo"]
+[ext_resource type="Script" uid="uid://dxm7hxkbj3m01" path="res://scenes/menu/new_game_menu.gd" id="2_avvxp"]
+[ext_resource type="PackedScene" uid="uid://b1idpd5wkaup7" path="res://scenes/menu/save_slot.tscn" id="3_tl0rw"]
+
+[node name="NewGameMenu" type="Control" unique_id=1885781434]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 672.0
+offset_bottom = 543.0
+mouse_filter = 2
+script = ExtResource("2_avvxp")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1763291146]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_f3vwo")
+
+[node name="FirstSaveSlot" parent="." unique_id=320673471 instance=ExtResource("3_tl0rw")]
+layout_mode = 0
+offset_left = 427.0
+offset_top = 92.0
+offset_right = 631.0
+offset_bottom = 201.0
+
+[node name="SecondSaveSlot" parent="." unique_id=1375226938 instance=ExtResource("3_tl0rw")]
+layout_mode = 0
+offset_left = 430.0
+offset_top = 192.0
+offset_right = 634.0
+offset_bottom = 301.0
+
+[node name="ThirdSaveSlot" parent="." unique_id=1314818825 instance=ExtResource("3_tl0rw")]
+layout_mode = 0
+offset_left = 433.0
+offset_top = 294.0
+offset_right = 637.0
+offset_bottom = 403.0

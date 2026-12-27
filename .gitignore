@@ -17,9 +17,6 @@ mono_crash.*.json
 # assets/ stays the normal Godot asset root; only the folders holding
 # files copied from the original game are ignored.
 _assets/
-assets/atlas/
-assets/audio/
-assets/fonts/
 
 # Tool caches and generated previews
 tools/.venv/
@@ -35,3 +32,4 @@ __pycache__/
 
 # Editor-only plugin: installed per machine, not part of the game.
 addons/godot_ai/
+*.import

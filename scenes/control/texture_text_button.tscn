@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bl7knlc6mraqi"]
+
+[ext_resource type="Script" uid="uid://bvswjraqqxqep" path="res://scenes/control/texture_text_button.gd" id="1_script"]
+
+[node name="TextureTextButton" type="TextureButton" unique_id=374516366]
+script = ExtResource("1_script")
+
+[node name="TextTextureRect" type="TextureRect" parent="." unique_id=3956814]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.6
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

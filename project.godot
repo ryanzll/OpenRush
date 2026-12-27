@@ -18,9 +18,12 @@ config/icon="res://icon.svg"
 
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 AtlasDB="*uid://d1isxrscoe8iu"
+AppSettings="*uid://6ltmdomhpa5f"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -35,6 +38,10 @@ common/auto_focus_strategy=1
 [input_devices]
 
 joypads/ignore_joypad_on_unfocused_application=true
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://assets/locale/locale.en.translation", "res://assets/locale/locale.zh_CN.translation")
 
 [physics]
 

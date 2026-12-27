@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://b1idpd5wkaup7"]
+
+[ext_resource type="Texture2D" uid="uid://b45v01clo553a" path="res://assets/atlas/menu/main_menu_slot_normal.png" id="1_ajyp6"]
+[ext_resource type="Texture2D" uid="uid://np7bcmrxt6d" path="res://assets/atlas/menu/main_menu_slot_down.png" id="2_5otw8"]
+[ext_resource type="PackedScene" uid="uid://bl7knlc6mraqi" path="res://scenes/control/texture_text_button.tscn" id="2_qldxy"]
+[ext_resource type="PackedScene" uid="uid://c0huu2wuktf3e" path="res://scenes/control/press_offset_texture_button.tscn" id="2_udque"]
+[ext_resource type="Script" uid="uid://xqb6tops7fru" path="res://scenes/menu/save_slot.gd" id="3_7vo8a"]
+[ext_resource type="Texture2D" uid="uid://cw5yydjpjhadk" path="res://assets/atlas/menu/main_menu_slot_close_normal.png" id="3_v444f"]
+[ext_resource type="Texture2D" uid="uid://q5byuojt300o" path="res://assets/atlas/menu/main_menu_slot_close_down.png" id="4_j7x4a"]
+[ext_resource type="Texture2D" uid="uid://4yjaudf0yvoi" path="res://assets/atlas/menu/main_menu_slot_close_hover.png" id="5_qldxy"]
+[ext_resource type="Texture2D" uid="uid://bdh6ln3dhhf4w" path="res://assets/atlas/menu/main_menu_icon_star.png" id="6_j7x4a"]
+[ext_resource type="FontFile" uid="uid://8bug5xe3yck7" path="res://assets/fonts/Comic Book Italic.ttf" id="7_7vo8a"]
+[ext_resource type="Texture2D" uid="uid://cnw4gt5fgj4au" path="res://assets/atlas/menu/main_menu_icon_iron.png" id="7_qldxy"]
+[ext_resource type="Texture2D" uid="uid://ki8vxmiqvvcw" path="res://assets/atlas/menu/main_menu_icon_heroic.png" id="8_7vo8a"]
+
+[node name="SaveSlot" type="Control" unique_id=320673471]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 204.0
+offset_bottom = 109.0
+script = ExtResource("3_7vo8a")
+
+[node name="ExistSlotButton" parent="." unique_id=1526313 instance=ExtResource("2_udque")]
+layout_mode = 0
+texture_normal = ExtResource("1_ajyp6")
+texture_pressed = ExtResource("2_5otw8")
+
+[node name="CloseButton" type="TextureButton" parent="ExistSlotButton" unique_id=1621059292]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 9.0
+offset_right = 199.0
+offset_bottom = 49.0
+texture_normal = ExtResource("3_v444f")
+texture_pressed = ExtResource("4_j7x4a")
+texture_hover = ExtResource("5_qldxy")
+
+[node name="StarImage" type="TextureRect" parent="ExistSlotButton" unique_id=1478927411]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 65.0
+offset_right = 47.0
+offset_bottom = 89.0
+texture = ExtResource("6_j7x4a")
+
+[node name="StarLabel" type="Label" parent="ExistSlotButton" unique_id=646770968]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 65.0
+offset_right = 84.18594
+offset_bottom = 88.0
+rotation = -0.07679449
+theme_override_colors/font_color = Color(0.08235294, 0.08235294, 0.07058824, 1)
+theme_override_fonts/font = ExtResource("7_7vo8a")
+text = "123"
+
+[node name="IronImage" type="TextureRect" parent="ExistSlotButton" unique_id=854839055]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 61.0
+offset_right = 110.0
+offset_bottom = 85.0
+texture = ExtResource("7_qldxy")
+
+[node name="IronLabel" type="Label" parent="ExistSlotButton" unique_id=1802248783]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 61.0
+offset_right = 138.51456
+offset_bottom = 84.0
+rotation = -0.07679449
+theme_override_colors/font_color = Color(0.08235294, 0.08235294, 0.07058824, 1)
+theme_override_fonts/font = ExtResource("7_7vo8a")
+text = "123"
+
+[node name="HeroicImage" type="TextureRect" parent="ExistSlotButton" unique_id=1312100820]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 58.0
+offset_right = 169.0
+offset_bottom = 82.0
+texture = ExtResource("8_7vo8a")
+
+[node name="HeroicLabel" type="Label" parent="ExistSlotButton" unique_id=734708691]
+layout_mode = 0
+offset_left = 166.99998
+offset_top = 56.999985
+offset_right = 194.99998
+offset_bottom = 79.999985
+rotation = -0.07679449
+theme_override_colors/font_color = Color(0.08235294, 0.08235294, 0.07058824, 1)
+theme_override_fonts/font = ExtResource("7_7vo8a")
+text = "123"
+
+[node name="TextTextureRect" type="TextureRect" parent="ExistSlotButton" unique_id=1299215292]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 17.0
+offset_right = 164.0
+offset_bottom = 59.0
+mouse_filter = 2
+
+[node name="EmptySlotButton" parent="." unique_id=1908319231 instance=ExtResource("2_qldxy")]
+visible = false
+layout_mode = 0
+offset_right = 204.0
+offset_bottom = 109.0
+texture_normal = ExtResource("1_ajyp6")
+texture_pressed = ExtResource("2_5otw8")
+
+[connection signal="button_down" from="ExistSlotButton" to="." method="_on_exist_slot_button_button_down"]
+[connection signal="button_up" from="ExistSlotButton" to="." method="_on_exist_slot_button_button_up"]
+[connection signal="mouse_entered" from="ExistSlotButton" to="." method="_on_exist_slot_button_mouse_entered"]
+[connection signal="mouse_exited" from="ExistSlotButton" to="." method="_on_exist_slot_button_mouse_exited"]
+[connection signal="pressed" from="ExistSlotButton" to="." method="_on_exist_slot_button_pressed"]
+[connection signal="pressed" from="ExistSlotButton/CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="EmptySlotButton" to="." method="_on_empty_slot_button_pressed"]

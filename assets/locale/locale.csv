@@ -1,0 +1,6 @@
+keys,en,zh_CN
+MESSAGE_DELETE_SLOT_CONFIRM,"Confirm to delete","确定删除存档"
+MESSAGEBOX_YES,"YES","好"
+MESSAGEBOX_NO,"NO","不"
+MESSAGEBOX_OK,"Ok","确定"
+MESSAGEBOX_CANCEL,"Cancel","取消"

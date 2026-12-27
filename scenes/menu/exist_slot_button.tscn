@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://ha36gtguw21u"]
+
+[ext_resource type="Script" uid="uid://bqvolq2rx4x40" path="res://scenes/menu/exist_slot_button.gd" id="1_c6o52"]
+[ext_resource type="Texture2D" uid="uid://cw5yydjpjhadk" path="res://assets/atlas/menu/main_menu_slot_close_normal.png" id="2_h17yr"]
+[ext_resource type="Texture2D" uid="uid://q5byuojt300o" path="res://assets/atlas/menu/main_menu_slot_close_down.png" id="3_8vtuq"]
+[ext_resource type="Texture2D" uid="uid://4yjaudf0yvoi" path="res://assets/atlas/menu/main_menu_slot_close_hover.png" id="4_el1vg"]
+[ext_resource type="Texture2D" uid="uid://bdh6ln3dhhf4w" path="res://assets/atlas/menu/main_menu_icon_star.png" id="5_i0dcq"]
+[ext_resource type="FontFile" uid="uid://8bug5xe3yck7" path="res://assets/fonts/Comic Book Italic.ttf" id="6_omf37"]
+[ext_resource type="Texture2D" uid="uid://cnw4gt5fgj4au" path="res://assets/atlas/menu/main_menu_icon_iron.png" id="7_7ihnp"]
+[ext_resource type="Texture2D" uid="uid://ki8vxmiqvvcw" path="res://assets/atlas/menu/main_menu_icon_heroic.png" id="8_cbmt4"]
+
+[node name="ExistSlotButton" type="TextureButton" unique_id=494968725]
+script = ExtResource("1_c6o52")
+
+[node name="CloseButton" type="TextureButton" parent="." unique_id=927646143]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 9.0
+offset_right = 199.0
+offset_bottom = 49.0
+texture_normal = ExtResource("2_h17yr")
+texture_pressed = ExtResource("3_8vtuq")
+texture_hover = ExtResource("4_el1vg")
+
+[node name="StarImage" type="TextureRect" parent="." unique_id=149067287]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 65.0
+offset_right = 47.0
+offset_bottom = 89.0
+texture = ExtResource("5_i0dcq")
+
+[node name="StarLabel" type="Label" parent="." unique_id=409618650]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 65.0
+offset_right = 84.18594
+offset_bottom = 88.0
+rotation = -0.07679449
+theme_override_colors/font_color = Color(0.08235294, 0.08235294, 0.07058824, 1)
+theme_override_fonts/font = ExtResource("6_omf37")
+text = "123"
+
+[node name="IronImage" type="TextureRect" parent="." unique_id=619717775]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 61.0
+offset_right = 110.0
+offset_bottom = 85.0
+texture = ExtResource("7_7ihnp")
+
+[node name="IronLabel" type="Label" parent="." unique_id=758120367]
+layout_mode = 0
+offset_left = 107.0
+offset_top = 61.0
+offset_right = 138.51456
+offset_bottom = 84.0
+rotation = -0.07679449
+theme_override_colors/font_color = Color(0.08235294, 0.08235294, 0.07058824, 1)
+theme_override_fonts/font = ExtResource("6_omf37")
+text = "123"
+
+[node name="HeroicImage" type="TextureRect" parent="." unique_id=543372089]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 58.0
+offset_right = 169.0
+offset_bottom = 82.0
+texture = ExtResource("8_cbmt4")
+
+[node name="HeroicLabel" type="Label" parent="." unique_id=181677559]
+layout_mode = 0
+offset_left = 166.99998
+offset_top = 56.999985
+offset_right = 194.99998
+offset_bottom = 79.999985
+rotation = -0.07679449
+theme_override_colors/font_color = Color(0.08235294, 0.08235294, 0.07058824, 1)
+theme_override_fonts/font = ExtResource("6_omf37")
+text = "123"
+
+[connection signal="button_down" from="." to="." method="_on_button_down"]
+[connection signal="button_up" from="." to="." method="_on_button_up"]
