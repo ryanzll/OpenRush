@@ -233,3 +233,29 @@ py -3 tools/verify_data.py
 3. 如果是动画图集：`anim_split.py --atlas <名字> --list`，再 `--gif` 看动画。
 4. 在 `docs/development-guide.md` 的数据文件里引用 `data/atlas/<名字>.json` 的帧名。
 5. 跑 `gen_asset_appendix.py` 和 `verify_doc_refs.py`。
+
+## 12. `atlas_viewer.py` — 逐帧查看图集
+
+选一个图集 JSON，逐帧看每一帧在 PNG 里长什么样、补回透明边后长什么样。
+
+```bash
+tools/.venv/Scripts/python tools/atlas_viewer.py                      # 启动后弹出文件选择框
+tools/.venv/Scripts/python tools/atlas_viewer.py data/atlas/screen_splash.json
+tools/.venv/Scripts/python tools/atlas_viewer.py data/atlas/go_towers.json --image-dir assets/atlas
+```
+
+界面分三块：
+
+- **左侧列表**：所有帧名，顶部搜索框按名字过滤，点击或 ↑/↓ 切换；Ctrl/Shift 多选，Ctrl+A 全选当前过滤结果
+- **中间预览**：左为 PNG 裁剪区（`AtlasTexture.region`），右为贴回 `source_w × source_h` 画布的还原结果（`AtlasDB.get_frame()` 实际得到的样子），同一缩放比例，棋盘格表示透明
+- **底部整页定位**：整张图集页压暗显示，黄框标出当前帧的区域；上方显示坐标、原画布、offset、是否 trimmed 以及共用同一区域的重复帧
+- **导出所选 PNG...**：把列表里选中的帧导出到指定目录，文件名是 `<帧名>.png`。默认勾选“补回透明边（原画布）”，导出的就是右侧预览那种原画布尺寸的图，给 Godot UI 编辑器直接用；取消勾选则只导出裁剪区。目标目录已有同名文件时会先确认是否覆盖
+- **导出为 Sprite Sheet...**：把选中的帧拼成一张 PNG 网格。弹窗里可设：
+  - 行 / 列：打开时按“输出尽量接近正方形且空位最少”自动推荐；只填其中一个、另一个留空会自动补算；两个都填时 `行 × 列` 必须 ≥ 帧数
+  - 补回透明边（原画布）：默认跟随左侧复选框；开启时每格是 `source_w × source_h` 画布，关闭时是裁剪区
+  - 格子间距：格子之间的透明像素，默认 0
+  - 排列顺序：默认“先行后列”（第一行从左到右，再换下一行），可切换“先列后行”（第一列从上到下，再换下一列）
+  
+  只有选中帧的**实际尺寸全部一致**才会导出；不一致会列出不同尺寸及对应帧名并报错，不写出文件。空余格子保持透明。输出尺寸上限 `16384 × 16384`
+
+图集页路径默认按相对路径解析：先看 JSON 的 `pages[].res_path`（`res://` 按项目根目录转成相对路径），再回退到 `assets/atlas/<page>`。`--image-dir` 可换一个目录，相对路径同样基于项目根目录。

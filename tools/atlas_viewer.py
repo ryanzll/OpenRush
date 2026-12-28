@@ -22,6 +22,8 @@ Controls:
   - 搜索框按名字过滤帧
   - 列表 ↑/↓ 或点击切换帧；Ctrl/Shift 多选，Ctrl+A 全选当前过滤结果
   - “导出所选 PNG...” 把选中的帧导出到指定目录（默认补回透明边还原成原画布）
+  - “导出为 Sprite Sheet...” 把选中的等尺寸帧拼成一张 PNG 网格；可设行列、间距、
+    排列顺序（先行后列 / 先列后行），尺寸不一致时报错不导出
 """
 
 from __future__ import annotations
@@ -44,6 +46,7 @@ PREVIEW_W, PREVIEW_H = 420, 370
 PAGE_W, PAGE_H = 860, 300
 CHECKER = 12
 MAX_ZOOM = 6.0
+MAX_SHEET_SIDE = 16384
 
 
 def load_atlas(json_path: Path) -> tuple[str, dict[str, str], list[dict[str, Any]]]:
@@ -180,6 +183,330 @@ def restore_canvas(crop: Image.Image, frame: dict[str, Any]) -> Image.Image:
     return canvas
 
 
+# ------------------------------------------------------------ sprite sheet
+
+
+def sheet_size(rows: int, cols: int, cell_w: int, cell_h: int, gap: int = 0) -> tuple[int, int]:
+    return (
+        cols * cell_w + max(cols - 1, 0) * gap,
+        rows * cell_h + max(rows - 1, 0) * gap,
+    )
+
+
+def suggest_grid(count: int, cell_w: int, cell_h: int, gap: int = 0) -> tuple[int, int]:
+    """Pick (rows, cols) whose output is closest to square, fewest empty cells."""
+    best: tuple[tuple[int, int, int], int, int] | None = None
+    for cols in range(1, count + 1):
+        rows = (count + cols - 1) // cols
+        w, h = sheet_size(rows, cols, cell_w, cell_h, gap)
+        key = (abs(w - h), rows * cols - count, -cols)
+        if best is None or key < best[0]:
+            best = (key, rows, cols)
+    assert best is not None
+    return best[1], best[2]
+
+
+def resolve_grid(
+    count: int,
+    rows: int | None,
+    cols: int | None,
+    cell_w: int,
+    cell_h: int,
+    gap: int = 0,
+) -> tuple[int, int]:
+    """Fill in a missing row/col count and validate the resulting grid."""
+    if count < 1:
+        raise ValueError("没有可导出的帧")
+    if rows is None and cols is None:
+        rows, cols = suggest_grid(count, cell_w, cell_h, gap)
+    elif rows is None:
+        assert cols is not None
+        rows = (count + cols - 1) // cols
+    elif cols is None:
+        cols = (count + rows - 1) // rows
+    if rows < 1 or cols < 1:
+        raise ValueError("行数和列数必须 ≥ 1")
+    if rows * cols < count:
+        raise ValueError(
+            f"行 × 列 = {rows} × {cols} = {rows * cols}，小于帧数 {count}；请增大行列或留空自动计算"
+        )
+    out_w, out_h = sheet_size(rows, cols, cell_w, cell_h, gap)
+    if out_w > MAX_SHEET_SIDE or out_h > MAX_SHEET_SIDE:
+        raise ValueError(
+            f"输出尺寸 {out_w}×{out_h} 超过上限 {MAX_SHEET_SIDE}，请减少行列或格子间距"
+        )
+    return rows, cols
+
+
+def sheet_positions(count: int, rows: int, cols: int, order: str = "row") -> list[tuple[int, int]]:
+    """Return (row, col) for each frame index. order='row' fills rows first."""
+    out: list[tuple[int, int]] = []
+    for i in range(count):
+        if order == "col":
+            out.append((i % rows, i // rows))
+        else:
+            out.append((i // cols, i % cols))
+    return out
+
+
+def compose_sheet(
+    images: list[Image.Image],
+    rows: int,
+    cols: int,
+    gap: int = 0,
+    order: str = "row",
+) -> Image.Image:
+    if not images:
+        raise ValueError("没有可导出的帧")
+    if rows < 1 or cols < 1 or rows * cols < len(images):
+        raise ValueError("行列数不足以容纳所有帧")
+    sizes = {im.size for im in images}
+    if len(sizes) != 1:
+        raise ValueError("每帧尺寸不一致，无法拼成 Sprite Sheet")
+    cell_w, cell_h = images[0].size
+    out_w, out_h = sheet_size(rows, cols, cell_w, cell_h, gap)
+    sheet = Image.new("RGBA", (out_w, out_h), (0, 0, 0, 0))
+    for im, (r, c) in zip(images, sheet_positions(len(images), rows, cols, order)):
+        sheet.paste(im.convert("RGBA"), (c * (cell_w + gap), r * (cell_h + gap)))
+    return sheet
+
+
+def describe_mismatch(items: list[tuple[str, int, int]]) -> str:
+    """Human-readable summary of differing frame dimensions."""
+    groups: dict[tuple[int, int], list[str]] = {}
+    for name, w, h in items:
+        groups.setdefault((w, h), []).append(name)
+    lines = [f"选中的 {len(items)} 帧尺寸不一致，无法导出 Sprite Sheet（共 {len(groups)} 种尺寸）："]
+    for (w, h), names in list(groups.items())[:6]:
+        shown = "、".join(names[:3])
+        if len(names) > 3:
+            shown += f" 等 {len(names)} 帧"
+        lines.append(f"  {w}×{h}（{len(names)} 帧）：{shown}")
+    if len(groups) > 6:
+        lines.append("  …")
+    lines.append("提示：勾选“补回透明边（原画布）”会按 source_w × source_h 还原，可能统一尺寸。")
+    return "\n".join(lines)
+
+
+class SheetDialog(tk.Toplevel):
+    """Modal dialog asking for sprite-sheet grid/options."""
+
+    def __init__(
+        self,
+        master: tk.Misc,
+        crop_items: list[tuple[str, int, int]],
+        restored_items: list[tuple[str, int, int]],
+        restore_default: bool,
+    ) -> None:
+        super().__init__(master)
+        self.title("导出为 Sprite Sheet")
+        self.resizable(False, False)
+        self.transient(master)
+        self.protocol("WM_DELETE_WINDOW", self._cancel)
+        self.result: dict[str, Any] | None = None
+
+        self.crop_items = crop_items
+        self.restored_items = restored_items
+        self.count = len(crop_items)
+        self._setting = False
+        self._auto = True
+
+        self.restore_var = tk.BooleanVar(value=restore_default)
+        self.rows_var = tk.StringVar()
+        self.cols_var = tk.StringVar()
+        self.gap_var = tk.StringVar(value="0")
+        self.order_var = tk.StringVar(value="row")
+
+        body = tk.Frame(self, padx=14, pady=12)
+        body.pack(fill="both", expand=True)
+        tk.Label(body, text=f"选中的 {self.count} 帧将排成一张 PNG", anchor="w").pack(fill="x")
+        tk.Checkbutton(
+            body,
+            text="补回透明边（原画布）",
+            variable=self.restore_var,
+            command=self._on_restore,
+        ).pack(anchor="w", pady=(8, 2))
+        self.status_label = tk.Label(body, anchor="w", justify="left", font=("Microsoft YaHei UI", 10))
+        self.status_label.pack(fill="x")
+
+        grid = tk.Frame(body)
+        grid.pack(fill="x", pady=(10, 0))
+        tk.Label(grid, text="行").grid(row=0, column=0, sticky="w")
+        tk.Entry(grid, textvariable=self.rows_var, width=6).grid(
+            row=0, column=1, sticky="w", padx=(4, 14)
+        )
+        tk.Label(grid, text="列").grid(row=0, column=2, sticky="w")
+        tk.Entry(grid, textvariable=self.cols_var, width=6).grid(
+            row=0, column=3, sticky="w", padx=(4, 14)
+        )
+        tk.Button(grid, text="自动推荐", command=self._use_suggestion).grid(row=0, column=4, sticky="w")
+
+        gap_row = tk.Frame(body)
+        gap_row.pack(fill="x", pady=(8, 0))
+        tk.Label(gap_row, text="格子间距（透明，像素）").pack(side="left")
+        tk.Entry(gap_row, textvariable=self.gap_var, width=6).pack(side="left", padx=(6, 0))
+        tk.Label(gap_row, text="默认 0；只加在格子之间", fg="#777777").pack(side="left", padx=(8, 0))
+
+        order_box = tk.LabelFrame(body, text="排列顺序", padx=8, pady=4)
+        order_box.pack(fill="x", pady=(10, 0))
+        tk.Radiobutton(
+            order_box,
+            text="先行后列：从左到右填满一行，再换下一行（默认）",
+            variable=self.order_var,
+            value="row",
+            command=self._refresh,
+        ).pack(anchor="w")
+        tk.Radiobutton(
+            order_box,
+            text="先列后行：从上到下填满一列，再换下一列",
+            variable=self.order_var,
+            value="col",
+            command=self._refresh,
+        ).pack(anchor="w")
+
+        self.size_label = tk.Label(body, anchor="w", justify="left", fg="#444444")
+        self.size_label.pack(fill="x", pady=(10, 0))
+
+        buttons = tk.Frame(body)
+        buttons.pack(fill="x", pady=(12, 0))
+        tk.Button(buttons, text="取消", command=self._cancel).pack(side="right")
+        tk.Button(buttons, text="导出...", command=self._confirm).pack(side="right", padx=(0, 6))
+
+        self.rows_var.trace_add("write", self._on_grid_edit)
+        self.cols_var.trace_add("write", self._on_grid_edit)
+        self.gap_var.trace_add("write", self._on_gap_edit)
+
+        self._refresh()
+        self.update_idletasks()
+        x = master.winfo_rootx() + max((master.winfo_width() - self.winfo_width()) // 2, 0)
+        y = master.winfo_rooty() + max((master.winfo_height() - self.winfo_height()) // 2, 0)
+        self.geometry(f"+{x}+{y}")
+        self.grab_set()
+
+    # ------------------------------------------------------------ state
+
+    def _effective_items(self) -> list[tuple[str, int, int]]:
+        return self.restored_items if self.restore_var.get() else self.crop_items
+
+    def _set_grid(self, rows: int, cols: int) -> None:
+        self._setting = True
+        self.rows_var.set(str(rows))
+        self.cols_var.set(str(cols))
+        self._setting = False
+
+    def _parse_optional_int(self, var: tk.StringVar, label: str) -> int | None:
+        text = var.get().strip()
+        if not text:
+            return None
+        try:
+            value = int(text)
+        except ValueError:
+            raise ValueError(f"{label}必须是正整数") from None
+        if value < 1:
+            raise ValueError(f"{label}必须 ≥ 1")
+        return value
+
+    def _parse_gap(self) -> int:
+        text = self.gap_var.get().strip()
+        if not text:
+            return 0
+        try:
+            gap = int(text)
+        except ValueError:
+            raise ValueError("格子间距必须是非负整数") from None
+        if gap < 0:
+            raise ValueError("格子间距必须是非负整数")
+        return gap
+
+    def _grid_params(self, cell_w: int, cell_h: int) -> tuple[int, int, int]:
+        gap = self._parse_gap()
+        if self._auto:
+            rows, cols = suggest_grid(self.count, cell_w, cell_h, gap)
+            self._set_grid(rows, cols)
+        else:
+            rows = self._parse_optional_int(self.rows_var, "行数")
+            cols = self._parse_optional_int(self.cols_var, "列数")
+            try:
+                rows, cols = resolve_grid(self.count, rows, cols, cell_w, cell_h, gap)
+            except ValueError as exc:
+                raise ValueError(str(exc)) from None
+        return rows, cols, gap
+
+    # --------------------------------------------------------- callbacks
+
+    def _on_grid_edit(self, *_args: object) -> None:
+        if self._setting:
+            return
+        self._auto = False
+        self._refresh()
+
+    def _on_gap_edit(self, *_args: object) -> None:
+        if self._setting:
+            return
+        self._refresh()
+
+    def _on_restore(self) -> None:
+        self._refresh()
+
+    def _use_suggestion(self) -> None:
+        self._auto = True
+        self._refresh()
+
+    def _refresh(self) -> None:
+        items = self._effective_items()
+        sizes = {(w, h) for _, w, h in items}
+        if len(sizes) != 1:
+            self.status_label.config(
+                text=f"⚠ 尺寸不一致（{len(sizes)} 种尺寸）", fg="#b00020"
+            )
+            self.size_label.config(
+                text="尺寸一致后才能导出；可尝试切换“补回透明边（原画布）”", fg="#b00020"
+            )
+            return
+        cell_w, cell_h = next(iter(sizes))
+        self.status_label.config(
+            text=f"每格 {cell_w}×{cell_h}，共 {self.count} 帧，尺寸一致", fg="#2e7d32"
+        )
+        try:
+            rows, cols, gap = self._grid_params(cell_w, cell_h)
+        except ValueError as exc:
+            self.size_label.config(text=f"⚠ {exc}", fg="#b00020")
+            return
+        out_w, out_h = sheet_size(rows, cols, cell_w, cell_h, gap)
+        empty = rows * cols - self.count
+        self.size_label.config(
+            text=(
+                f"输出 {out_w}×{out_h}  （{rows} 行 × {cols} 列，共 {rows * cols} 格"
+                f"，空 {empty} 格）"
+            ),
+            fg="#444444",
+        )
+
+    def _cancel(self) -> None:
+        self.result = None
+        self.destroy()
+
+    def _confirm(self) -> None:
+        items = self._effective_items()
+        if len({(w, h) for _, w, h in items}) != 1:
+            messagebox.showerror("尺寸不一致", describe_mismatch(items), parent=self)
+            return
+        cell_w, cell_h = items[0][1], items[0][2]
+        try:
+            rows, cols, gap = self._grid_params(cell_w, cell_h)
+        except ValueError as exc:
+            messagebox.showerror("参数错误", str(exc), parent=self)
+            return
+        self.result = {
+            "restore": self.restore_var.get(),
+            "rows": rows,
+            "cols": cols,
+            "gap": gap,
+            "order": self.order_var.get(),
+        }
+        self.destroy()
+
+
 class AtlasViewer:
     def __init__(self, root: tk.Tk, json_path: Path | None, image_dir: str | None) -> None:
         self.root = root
@@ -248,6 +575,9 @@ class AtlasViewer:
             export_row, text="补回透明边（原画布）", variable=self.restore_var
         ).pack(anchor="w")
         tk.Button(export_row, text="导出所选 PNG...", command=self.export_selected).pack(
+            fill="x", pady=(4, 0)
+        )
+        tk.Button(export_row, text="导出为 Sprite Sheet...", command=self.export_sheet).pack(
             fill="x", pady=(4, 0)
         )
         tk.Label(
@@ -398,6 +728,114 @@ class AtlasViewer:
             messagebox.showwarning("导出完成（有失败）", f"{summary}\n\n失败:\n{shown}")
         else:
             messagebox.showinfo("导出完成", summary)
+
+    def export_sheet(self) -> None:
+        if self.json_path is None:
+            return
+        sel = self.listbox.curselection()
+        if not sel:
+            messagebox.showinfo("未选择", "先在左侧列表选择要拼成一张的帧（Ctrl/Shift 多选，Ctrl+A 全选）。")
+            return
+        frames = [self.visible[i] for i in sel if 0 <= i < len(self.visible)]
+        if not frames:
+            return
+
+        restore_default = self.restore_var.get()
+        crop_items = [(f["name"], f["w"], f["h"]) for f in frames]
+        restored_items = [(f["name"], f["source_w"], f["source_h"]) for f in frames]
+
+        def items_for(restore: bool) -> list[tuple[str, int, int]]:
+            return restored_items if restore else crop_items
+
+        active = items_for(restore_default)
+        if len({(w, h) for _, w, h in active}) != 1:
+            other = items_for(not restore_default)
+            if len({(w, h) for _, w, h in other}) == 1:
+                hint = (
+                    "不过取消勾选“补回透明边（原画布）”后尺寸一致，"
+                    "可以那样导出或不勾选后重试。"
+                    if restore_default
+                    else "不过勾选“补回透明边（原画布）”后尺寸一致，可以那样导出或不勾选后重试。"
+                )
+            else:
+                hint = "两种模式下尺寸都不一致，请缩小选择范围。"
+            messagebox.showerror(
+                "无法导出 Sprite Sheet",
+                describe_mismatch(active) + "\n" + hint,
+            )
+            return
+
+        dialog = SheetDialog(self.root, crop_items, restored_items, restore_default)
+        self.root.wait_window(dialog)
+        if dialog.result is None:
+            return
+
+        restore = bool(dialog.result["restore"])
+        rows = int(dialog.result["rows"])
+        cols = int(dialog.result["cols"])
+        gap = int(dialog.result["gap"])
+        order = str(dialog.result["order"])
+
+        images, errors = self._sheet_images(frames, restore)
+        if errors:
+            shown = "\n".join(errors[:10]) + ("\n…" if len(errors) > 10 else "")
+            messagebox.showerror("无法导出 Sprite Sheet", "以下帧无法读取，未导出：\n" + shown)
+            return
+
+        cell_w, cell_h = images[0].size
+        out_w, out_h = sheet_size(rows, cols, cell_w, cell_h, gap)
+        if self.last_export_dir is not None and self.last_export_dir.is_dir():
+            initial = self.last_export_dir
+        elif (ROOT / "assets" / "ui").is_dir():
+            initial = ROOT / "assets" / "ui"
+        else:
+            initial = ROOT / "assets"
+        chosen = filedialog.asksaveasfilename(
+            title="保存 Sprite Sheet",
+            initialdir=str(initial),
+            initialfile=f"{self.atlas_name}-sheet.png",
+            defaultextension=".png",
+            filetypes=[("PNG 图片", "*.png")],
+            confirmoverwrite=True,
+        )
+        if not chosen:
+            return
+        out_path = Path(chosen)
+        self.last_export_dir = out_path.parent
+
+        sheet = compose_sheet(images, rows, cols, gap, order)
+        try:
+            sheet.save(out_path, format="PNG")
+        except OSError as exc:
+            messagebox.showerror("导出失败", f"无法写入 {out_path}:\n{exc}")
+            return
+        messagebox.showinfo(
+            "导出完成",
+            f"已导出 {len(images)} 帧到 {out_path}\n"
+            f"尺寸 {out_w}×{out_h}（{rows} 行 × {cols} 列，每格 {cell_w}×{cell_h}，间距 {gap}px）",
+        )
+
+    def _sheet_images(
+        self, frames: list[dict[str, Any]], restore: bool
+    ) -> tuple[list[Image.Image], list[str]]:
+        images: list[Image.Image] = []
+        errors: list[str] = []
+        for f in frames:
+            page_img, _ = self._get_page_image(f["page"])
+            if page_img is None:
+                errors.append(f"{f['name']}: 找不到图集页 {f['page']}")
+                continue
+            if not (
+                f["x"] >= 0
+                and f["y"] >= 0
+                and f["x"] + f["w"] <= page_img.width
+                and f["y"] + f["h"] <= page_img.height
+            ):
+                errors.append(f"{f['name']}: 区域超出图集页")
+                continue
+            crop = page_img.crop((f["x"], f["y"], f["x"] + f["w"], f["y"] + f["h"]))
+            images.append(restore_canvas(crop, f) if restore else crop)
+        return images, errors
 
     def _apply_filter(self) -> None:
         q = self.search_var.get().strip().lower()

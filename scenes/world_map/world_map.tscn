@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dd5tlsgk1er3w"]
+
+[ext_resource type="Texture2D" uid="uid://d18utx3vh208w" path="res://assets/atlas/world_map/map_background_0001.png" id="1_xuggf"]
+[ext_resource type="PackedScene" uid="uid://cdxg2eiaumktl" path="res://scenes/world_map/blue_map_flag.tscn" id="2_i1wog"]
+
+[node name="WorldMap" type="Node2D" unique_id=501700865]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=962795042]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_xuggf")
+
+[node name="BlueMapFlag" parent="." unique_id=1461236839 instance=ExtResource("2_i1wog")]
+position = Vector2(352, 404)
