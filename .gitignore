@@ -33,3 +33,4 @@ __pycache__/
 # Editor-only plugin: installed per machine, not part of the game.
 addons/godot_ai/
 *.import
+*.uid

@@ -1,23 +1,45 @@
 extends Node
 
+class Stage:
+	var index: int = 0
+	var star: int = 0
+
+	func to_dict() -> Dictionary:
+		return {
+			"index": index,
+			"star": star
+		}
+
+	static func from_dict(dict: Dictionary) -> Stage:
+		var stage := Stage.new()
+		stage.index = int(dict.get("index", 0))
+		stage.star = int(dict.get("star", 0))
+		return stage
+
 class Slot:
 	var index: int = 0
 	var star: int = 0
 	var iron: int = 0
 	var heroic:int = 0
+	var stages:Array = []
 	
 	func reset() -> void:
 		star = 0
 		iron = 0
 		heroic = 0
-	
+		stages.clear()
+
 	func to_dict() -> Dictionary:
+		var stage_dict_array:Array = []
+		for stage in stages:
+			stage_dict_array.append(stage.to_dict())
 		var dict:Dictionary = {
 			"index": index,
 			"star": star,
 			"iron": iron,
-			"heroic": heroic
-		} 
+			"heroic": heroic,
+			"stages": stage_dict_array
+		}
 		
 		return dict
 	
@@ -41,6 +63,13 @@ class Slot:
 			heroic = int(dict["heroic"])
 		else:
 			return false
+
+		# 旧存档没有 stages 字段，按空数组处理以保持兼容
+		stages = []
+		if dict.has("stages") and dict["stages"] is Array:
+			for stage_dict in dict["stages"]:
+				if stage_dict is Dictionary:
+					stages.append(Stage.from_dict(stage_dict))
 		return true
 
 var _slots: Array[Slot] = []

@@ -20,6 +20,7 @@ Usage:
 Controls:
   - 打开 JSON 选择配置文件
   - 搜索框按名字过滤帧
+  - 列表按帧名自然排序；多个名字指向同一图集矩形（别名）时会标出"同矩形"
   - 列表 ↑/↓ 或点击切换帧；Ctrl/Shift 多选，Ctrl+A 全选当前过滤结果
   - “导出所选 PNG...” 把选中的帧导出到指定目录（默认补回透明边还原成原画布）
   - “导出为 Sprite Sheet...” 把选中的等尺寸帧拼成一张 PNG 网格；可设行列、间距、
@@ -30,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import tkinter as tk
 from pathlib import Path
@@ -96,7 +98,30 @@ def load_atlas(json_path: Path) -> tuple[str, dict[str, str], list[dict[str, Any
     if not frames:
         raise ValueError("frames 里没有有效帧")
     atlas_name = str(data.get("atlas") or json_path.stem)
+    annotate_aliases(frames)
     return atlas_name, pages, frames
+
+
+def name_sort_key(name: str) -> tuple:
+    """Sort frame names so numbered siblings are in numeric order (0177 after 0176)."""
+    parts = re.split(r"(\d+)", name)
+    return tuple((0, int(p)) if p.isdigit() else (1, p) for p in parts)
+
+
+def annotate_aliases(frames: list[dict[str, Any]]) -> None:
+    """Mark frames that share a packed rectangle (aliases of the same sprite)."""
+    groups: dict[tuple, list[dict[str, Any]]] = {}
+    for f in frames:
+        key = (f["page"], f["x"], f["y"], f["w"], f["h"])
+        groups.setdefault(key, []).append(f)
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        canonical = min(group, key=lambda f: name_sort_key(f["name"]))
+        for f in group:
+            f["same_rect"] = [g["name"] for g in group]
+            if f is not canonical:
+                f["alias_of"] = canonical["name"]
 
 
 def resolve_page_image(
@@ -843,10 +868,16 @@ class AtlasViewer:
             self.visible = [f for f in self.frames if q in f["name"].lower()]
         else:
             self.visible = list(self.frames)
+        self.visible.sort(key=lambda f: name_sort_key(f["name"]))
 
         self.listbox.delete(0, "end")
         for f in self.visible:
-            self.listbox.insert("end", f["name"])
+            label = f["name"]
+            same = f.get("same_rect")
+            if same and len(same) > 1:
+                shown = "、".join(same[:4]) + ("…" if len(same) > 4 else "")
+                label += f"   ［同矩形：{shown}］"
+            self.listbox.insert("end", label)
         self.count_label.config(text=f"显示 {len(self.visible)} / {len(self.frames)} 帧")
         if self.visible:
             self.listbox.selection_set(0)
@@ -908,6 +939,9 @@ class AtlasViewer:
         page_img, page_path = self._get_page_image(page)
 
         header = f"{f['name']}    [{self.atlas_name}]"
+        same = f.get("same_rect")
+        if same and len(same) > 1:
+            header += f"    与 {'、'.join(same)} 同矩形（像素相同）"
         details = (
             f"PNG 区域: {f['w']}×{f['h']} @ ({f['x']}, {f['y']})    "
             f"原画布: {f['source_w']}×{f['source_h']}    "

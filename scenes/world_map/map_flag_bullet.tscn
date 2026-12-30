@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://deqen8qdx8cvb"]
+
+[ext_resource type="Texture2D" uid="uid://dyqopuhdbtda6" path="res://assets/atlas/world_map/map_flag_bullet.png" id="1_ufl0b"]
+
+[node name="MapFlagBullet" type="Sprite2D" unique_id=313263353]
+texture = ExtResource("1_ufl0b")

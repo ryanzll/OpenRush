@@ -1,14 +1,99 @@
 [gd_scene format=3 uid="uid://dd5tlsgk1er3w"]
 
+[ext_resource type="Script" uid="uid://t52taia2qx2" path="res://scenes/world_map/world_map.gd" id="1_kvdqv"]
 [ext_resource type="Texture2D" uid="uid://d18utx3vh208w" path="res://assets/atlas/world_map/map_background_0001.png" id="1_xuggf"]
-[ext_resource type="PackedScene" uid="uid://cdxg2eiaumktl" path="res://scenes/world_map/blue_map_flag.tscn" id="2_i1wog"]
+[ext_resource type="PackedScene" uid="uid://cdxg2eiaumktl" path="res://scenes/world_map/map_flag.tscn" id="2_i1wog"]
 
 [node name="WorldMap" type="Node2D" unique_id=501700865]
+script = ExtResource("1_kvdqv")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=962795042]
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_xuggf")
 
-[node name="BlueMapFlag" parent="." unique_id=1461236839 instance=ExtResource("2_i1wog")]
-position = Vector2(352, 404)
+[node name="Pathes" type="Node2D" parent="." unique_id=536935781]
+
+[node name="Path_0" type="Line2D" parent="Pathes" unique_id=1641894889]
+visible = false
+position = Vector2(0, -2)
+points = PackedVector2Array(192, 248, 224, 258, 248, 258, 264, 256, 288, 256, 320, 264, 328, 274, 328, 290, 320, 312, 344, 330, 384, 328, 384, 328, 424, 344, 472, 354)
+default_color = Color(1, 1, 1, 0)
+
+[node name="Path_1" type="Line2D" parent="Pathes" unique_id=2012790142]
+visible = false
+points = PackedVector2Array(472, 352, 472, 368, 456, 392, 440, 400, 424, 408, 408, 424, 384, 440, 352, 440, 320, 448)
+default_color = Color(1, 1, 1, 0)
+
+[node name="Path_2" type="Line2D" parent="Pathes" unique_id=804122946]
+visible = false
+points = PackedVector2Array(320, 448, 304, 464, 296, 488, 312, 552, 304, 584, 296, 600, 264, 624, 232, 640, 232, 640)
+default_color = Color(1, 1, 1, 0)
+
+[node name="Occluder_2" type="ReferenceRect" parent="Pathes/Path_2" unique_id=1572784896]
+offset_left = 288.0
+offset_top = 456.0
+offset_right = 328.0
+offset_bottom = 544.0
+
+[node name="Path_3" type="Line2D" parent="Pathes" unique_id=483101772]
+visible = false
+position = Vector2(-1, 0)
+points = PackedVector2Array(232, 640, 240, 664, 256, 768, 264, 800, 345, 832)
+default_color = Color(1, 1, 1, 0)
+
+[node name="Occluder_3" type="ReferenceRect" parent="Pathes/Path_3" unique_id=943155311]
+offset_left = 233.0
+offset_top = 672.0
+offset_right = 265.0
+offset_bottom = 744.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Path_4" type="Line2D" parent="Pathes" unique_id=134140137]
+visible = false
+points = PackedVector2Array(344, 832, 440, 880, 472, 888, 512, 888, 560, 880, 608, 856)
+default_color = Color(1, 1, 1, 0)
+
+[node name="Path_5" type="Line2D" parent="Pathes" unique_id=2106929685]
+visible = false
+points = PackedVector2Array(608, 856, 672, 800, 736, 752, 792, 720, 840, 696)
+default_color = Color(1, 1, 1, 0)
+
+[node name="Path_6" type="Line2D" parent="Pathes" unique_id=1814092078]
+visible = false
+points = PackedVector2Array(848, 696, 880, 696, 920, 696, 952, 680, 1000, 680, 1024, 648)
+default_color = Color(1, 1, 1, 0)
+
+[node name="Flags" type="Node2D" parent="." unique_id=1767976607]
+
+[node name="Flag_0" parent="Flags" unique_id=616475637 instance=ExtResource("2_i1wog")]
+visible = false
+position = Vector2(195, 211)
+
+[node name="Flag_1" parent="Flags" unique_id=273580932 instance=ExtResource("2_i1wog")]
+visible = false
+position = Vector2(472, 320)
+
+[node name="Flag_2" parent="Flags" unique_id=1461236839 instance=ExtResource("2_i1wog")]
+visible = false
+position = Vector2(320, 414)
+
+[node name="Flag_3" parent="Flags" unique_id=2092582458 instance=ExtResource("2_i1wog")]
+visible = false
+position = Vector2(232, 602)
+
+[node name="Flag_4" parent="Flags" unique_id=1251349951 instance=ExtResource("2_i1wog")]
+visible = false
+position = Vector2(342, 796)
+
+[node name="Flag_5" parent="Flags" unique_id=716773611 instance=ExtResource("2_i1wog")]
+visible = false
+position = Vector2(609, 820)
+
+[node name="Flag_6" parent="Flags" unique_id=162215022 instance=ExtResource("2_i1wog")]
+visible = false
+position = Vector2(844, 663)
+
+[node name="Flag_7" parent="Flags" unique_id=1226384082 instance=ExtResource("2_i1wog")]
+visible = false
+position = Vector2(1027, 609)
