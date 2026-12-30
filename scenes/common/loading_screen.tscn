@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://n3hri3ce6nab"]
+
+[ext_resource type="Texture2D" uid="uid://dnwdgfa3k5rc8" path="res://assets/atlas/common/loading_screen/loading_elven_woods-bg.png" id="1_1p8vv"]
+[ext_resource type="Script" uid="uid://d27dwipntgh50" path="res://scenes/common/loading_screen.gd" id="1_nvd1a"]
+[ext_resource type="Texture2D" uid="uid://iy0rt26ku2cq" path="res://assets/atlas/common/loading_screen/loading_bar.png" id="2_guv3d"]
+[ext_resource type="Texture2D" uid="uid://b3ffuuqmcqaep" path="res://assets/atlas/common/loading_screen/loading_bar_bg.png" id="2_tfldv"]
+[ext_resource type="Texture2D" uid="uid://bymn5wcjp51hr" path="res://assets/atlas/common/loading_screen/loading_bar_front.png" id="4_nvd1a"]
+
+[node name="LoadingScreen" type="Node2D" unique_id=681965327]
+script = ExtResource("1_nvd1a")
+
+[node name="Background" type="TextureRect" parent="." unique_id=50628770]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_1p8vv")
+
+[node name="LoadingBarBackground" type="TextureRect" parent="." unique_id=78026781]
+offset_left = 600.0
+offset_top = 819.0
+offset_right = 1360.0
+offset_bottom = 1269.0
+texture = ExtResource("2_tfldv")
+expand_mode = 1
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1429951585]
+offset_left = 671.0
+offset_top = 1020.0
+offset_right = 1287.0
+offset_bottom = 1063.0
+nine_patch_stretch = true
+texture_progress = ExtResource("2_guv3d")
+
+[node name="LoadingBarFront" type="TextureRect" parent="." unique_id=1182262157]
+offset_left = 901.00006
+offset_top = 979.00006
+offset_right = 2245.0
+offset_bottom = 1735.0
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_nvd1a")
+
+[node name="Timer" type="Timer" parent="." unique_id=256388367]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
